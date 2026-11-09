@@ -1,0 +1,213 @@
+import React from "react";
+import {
+  MapPin,
+  Terminal,
+  ArrowUpRight,
+  Github,
+  Linkedin,
+  Mail,
+  Award,
+  FolderGit2,
+} from "lucide-react";
+import type { Profile } from "../data/portfolio.schema";
+
+const PillTag = ({ icon, text }: { icon: React.ReactNode; text: string }) => {
+  return (
+    <div className="inline-flex items-center gap-1.5 rounded-full border border-gray-200 bg-white px-3 py-1 text-[11px] font-medium uppercase tracking-[0.12em] text-gray-500 shadow-xs">
+      {icon}
+      <span>{text}</span>
+    </div>
+  );
+};
+
+const SocialIconButton = ({
+  href,
+  label,
+  icon,
+}: {
+  href: string;
+  label: string;
+  icon: React.ReactNode;
+}) => {
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={label}
+      className="text-gray-500 transition-all duration-200 hover:-translate-y-1 hover:scale-110 hover:text-black"
+    >
+      {icon}
+    </a>
+  );
+};
+
+const FloatingClickableCard = ({
+  href,
+  icon,
+  value,
+  label,
+  className,
+}: {
+  href: string;
+  icon: React.ReactNode;
+  value: string;
+  label: string;
+  className: string;
+}) => {
+  return (
+    <a
+      href={href}
+      className={`group/card absolute z-10 flex cursor-pointer items-center gap-3 rounded-[1.25rem] border border-gray-200 bg-white/95 px-4 py-3 shadow-[0_12px_24px_rgba(15,15,15,0.08)] backdrop-blur-xs transition-all duration-300 hover:-translate-y-2 hover:border-black hover:shadow-lg ${className}`}
+    >
+      <div className="flex items-center gap-2 text-black">
+        {icon}
+        <span className="text-xl font-bold tracking-tight text-black sm:text-2xl">
+          {value}
+        </span>
+      </div>
+      <div>
+        <p className="flex items-center gap-1 text-[10px] font-bold uppercase tracking-[0.16em] text-gray-400 group-hover/card:text-black">
+          <span>{label}</span>
+          <ArrowUpRight className="h-3 w-3 transition-transform duration-200 group-hover/card:-translate-y-0.5 group-hover/card:translate-x-0.5" />
+        </p>
+      </div>
+    </a>
+  );
+};
+
+const HeroPhoto = ({
+  avatarUrl,
+  name,
+}: {
+  avatarUrl: string;
+  name: string;
+}) => {
+  return (
+    <div className="flex justify-center lg:justify-end">
+      <div className="group relative h-84 w-76 rounded-3xl md:h-108 md:w-92 xl:h-116 xl:w-98">
+        {/* Foto central */}
+        <div className="h-full w-full overflow-hidden rounded-3xl border border-gray-200 bg-gradient-to-br from-gray-100 to-gray-200 shadow-[0_18px_50px_rgba(15,15,15,0.08)]">
+          <img
+            src={avatarUrl}
+            alt={name}
+            className="h-full w-full object-cover transition duration-500 ease-out group-hover:scale-[1.03]"
+          />
+        </div>
+
+        {/* Card 1: AWS AI Practitioner flutuando na esquerda inferior */}
+        <FloatingClickableCard
+          href="#experience"
+          icon={<Award className="h-5 w-5 text-black" />}
+          value="AWS"
+          label="AI PRACTITIONER"
+          className="-bottom-5 -left-6 sm:-left-10"
+        />
+
+        {/* Card 2: 3+ Projetos Reais flutuando na direita superior */}
+        <FloatingClickableCard
+          href="#projects"
+          icon={<FolderGit2 className="h-5 w-5 text-black" />}
+          value="4+"
+          label="PROJETOS REAIS"
+          className="-top-5 -right-4 sm:-right-8"
+        />
+      </div>
+    </div>
+  );
+};
+
+export const HeaderSection = ({ profile }: { profile: Profile }) => {
+  return (
+    <section
+      id="hero"
+      className="flex min-h-screen flex-col justify-center py-16"
+    >
+      <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-[minmax(0,1fr)_26rem] lg:gap-14">
+        {/* Lado Esquerdo */}
+        <div className="space-y-6">
+          <div className="flex flex-wrap items-center gap-2.5">
+            <PillTag
+              icon={<MapPin className="h-3 w-3 text-gray-400" />}
+              text="Arapiraca-AL, Brasil"
+            />
+            <PillTag
+              icon={<Terminal className="h-3 w-3 text-gray-400" />}
+              text="Engenharia de Software & GenAI"
+            />
+          </div>
+
+          <div className="space-y-3">
+            <p className="text-[14px] font-bold uppercase tracking-widest text-gray-600 sm:text-[15px]">
+              {profile.role}
+            </p>
+            <h1 className="text-5xl font-bold tracking-tighter leading-[0.88] text-black sm:text-7xl md:text-8xl xl:text-[6rem]">
+              Alexandre
+              <br />
+              Maximus
+            </h1>
+          </div>
+
+          <p className="max-w-xl text-xl leading-relaxed text-gray-500 sm:text-2xl">
+            Desenvolvendo{" "}
+            <strong className="font-semibold text-black">
+              sistemas escaláveis
+            </strong>
+            ,{" "}
+            <strong className="font-semibold text-black">
+              soluções de IA Generativa
+            </strong>{" "}
+            e{" "}
+            <strong className="font-semibold text-black">
+              modelagem de dados
+            </strong>
+            . Transformando problemas complexos em soluções reais.
+          </p>
+
+          <div className="flex flex-wrap gap-3 pt-2">
+            <a
+              href="#projects"
+              className="inline-flex items-center gap-2 rounded-xl bg-black px-6 py-3 text-lg font-medium text-white transition-all duration-300 hover:translate-x-1 hover:-translate-y-1 hover:shadow-[0_16px_30px_rgba(15,15,15,0.18)]"
+            >
+              <span>Ver Projetos</span>
+              <ArrowUpRight className="h-5 w-5" />
+            </a>
+            <a
+              href="#contact"
+              className="inline-flex items-center gap-2 rounded-xl border border-gray-200 bg-white px-6 py-3 text-lg font-bold text-black transition-all duration-300 hover:translate-x-1 hover:-translate-y-1 hover:bg-gray-50 hover:shadow-[0_16px_30px_rgba(15,15,15,0.08)]"
+            >
+              <span>Contato</span>
+              <ArrowUpRight className="h-5 w-5" />
+            </a>
+          </div>
+
+          <div className="flex items-center gap-6 pt-4">
+            <span className="text-xs font-bold uppercase tracking-widest text-gray-600">
+              CONECTE-SE
+            </span>
+            <div className="flex items-center gap-4">
+              <SocialIconButton
+                href={profile.githubUrl}
+                label="GitHub"
+                icon={<Github size={24} />}
+              />
+              <SocialIconButton
+                href={profile.linkedinUrl}
+                label="LinkedIn"
+                icon={<Linkedin size={24} />}
+              />
+              <SocialIconButton
+                href={`mailto:${profile.email}`}
+                label="Email"
+                icon={<Mail size={24} />}
+              />
+            </div>
+          </div>
+        </div>
+
+        {/* Lado Direito (Foto + Cards Flutuantes em Balanço Diagonal) */}
+        <HeroPhoto avatarUrl={profile.avatarUrl} name={profile.name} />
+      </div>
+    </section>
+  );
+};

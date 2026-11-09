@@ -1,0 +1,8 @@
+# Generated mutation fixture for L1.NO_FETCH_INSIDE_AN_EFFECT. It is supposed to fail.
+version: 1
+project:
+  name: mutation
+  languages: [python, typescript, go, rust]
+rules:
+  L1.NO_FETCH_INSIDE_AN_EFFECT:
+    enabled: true

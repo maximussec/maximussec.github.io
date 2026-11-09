@@ -1,0 +1,15 @@
+version: 1
+
+# Respostas da entrevista -- 2026-11-09
+# Geradas por: factory-init (Antigravity)
+# Para re-executar: altere este arquivo e rode sf init --answers .software-factory/answers.yaml
+
+answers:
+  kind: web-client
+  validation: zod
+  validation_placement: central-module
+  errors_home: no-convention
+  client_data: server-components
+  client_state: context-only
+  client_root: src
+  generated: "out/**, .next/**, node_modules/**"

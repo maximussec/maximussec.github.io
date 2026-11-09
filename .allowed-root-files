@@ -1,0 +1,22 @@
+# Files allowed at the repository root. Adding a line here is the
+# deliberate act; NOTES.md appearing without one is the reflex.
+.agent
+.githooks
+.github
+.gitignore
+.prettierrc
+.software-factory
+README.md
+docs
+eslint.config.mjs
+next-env.d.ts
+next.config.ts
+out
+package.json
+plans
+pnpm-lock.yaml
+pnpm-workspace.yaml
+postcss.config.mjs
+public
+src
+tsconfig.json

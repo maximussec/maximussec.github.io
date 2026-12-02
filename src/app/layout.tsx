@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import React from "react";
+import { GeometricBackground } from "../components/GeometricBackground";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -12,6 +13,7 @@ export const metadata: Metadata = {
     "IA Generativa",
     "Amazon Bedrock",
     "AWS Certified AI Practitioner",
+    "AWS Certified Cloud Practitioner",
     "TypeScript",
     "Python",
     "Next.js",
@@ -27,7 +29,8 @@ export default function RootLayout({
   return (
     <html lang="pt-BR" className="scroll-smooth">
       <body className="min-h-screen bg-white text-black antialiased selection:bg-black selection:text-white">
-        <div className="mx-auto max-w-7xl px-6 py-10 sm:px-12 md:px-20 space-y-28">
+        <GeometricBackground />
+        <div className="relative z-10 mx-auto max-w-7xl px-6 py-10 sm:px-12 md:px-20 space-y-28">
           {children}
         </div>
       </body>

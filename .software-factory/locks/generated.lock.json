@@ -2,9 +2,9 @@
   "schema_version": 1,
   "files": {
     "out/.nojekyll": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "out/404.html": "4db5ceeb3219012a7599978476f5945491a187cc8f295954c26634e999213cb4",
-    "out/_next/static/RhGqvOOCgfIr6_7cqIIgB/_buildManifest.js": "b2832f76da92d0186c43aafc33f6cceb307190402bde92cc50c0a35c0ec9da5e",
-    "out/_next/static/RhGqvOOCgfIr6_7cqIIgB/_ssgManifest.js": "678f6ce2cb80b1fe72fc67e7412be6e2ab6ada083111b64f7c40d35e3cba5e00",
+    "out/404.html": "01fdee53f88206f01ae4e7c170f4750412582d39bc16132b3d856ed762b948ff",
+    "out/_next/static/IOxF-w-IgLDEW92LuA7T4/_buildManifest.js": "b2832f76da92d0186c43aafc33f6cceb307190402bde92cc50c0a35c0ec9da5e",
+    "out/_next/static/IOxF-w-IgLDEW92LuA7T4/_ssgManifest.js": "678f6ce2cb80b1fe72fc67e7412be6e2ab6ada083111b64f7c40d35e3cba5e00",
     "out/_next/static/chunks/159.f3cc8c5f875e1e47.js": "7da1183a02f9f0ed52e8426fd0fe340b7e3bc2ef0237664b222a72c162be6524",
     "out/_next/static/chunks/658.04bdbef3d7613558.js": "c86f0b22b88570cd170a8672fc4015f4478a9768a95a398bfdf0248d98d5a0bc",
     "out/_next/static/chunks/695-6416afe18073ec90.js": "b3af340f011cc819254dafdce5838e789998d256c3f8e7202123ad563b579526",
@@ -19,10 +19,10 @@
     "out/_next/static/chunks/pages/_error-49a44f6e7b2212a6.js": "0d3659f7b76df4a79ebe136b6dcf40362de371afdab3b28ad7b6297564a31dc3",
     "out/_next/static/chunks/polyfills-42372ed130431b0a.js": "0973c1d64c88adc8e3c950410cb58b288f72118d5965b78049438deb8f2f9683",
     "out/_next/static/chunks/webpack-04fca4e0c16d14bd.js": "3a363e1f4f9f9c729fdc7f4a9e827509b44be8b888dac0021916e2137f5c8331",
-    "out/_next/static/css/52730b9eaa0dc79f.css": "1e344d0614648a5d78345c985b25d0eab599bc58790631bc7fd38fa402e62b30",
+    "out/_next/static/css/287e6a6ee7df9aa9.css": "eca2c7d577d25ef0cd15737ab28a46e5ab8f02496bf18e839a44b3b7835ffc97",
     "out/avatar.jpg": "ab4fecac071d6db5e4bfaae23c8fb502c065708b9de9cdcc54c015714c1d432d",
-    "out/index.html": "57afe012aeb3b951d869e7acd288a903ac2ff6c2a8240ccf2a384cf3923243ae",
-    "out/index.txt": "1da4989f3375bd13cfd34015a825aec2aa85eaeb3d77a5a4564c81b7d2ed8c2e",
+    "out/index.html": "8029676732650f0b29141cd2984ac1a8b64a2c7cd4c42f4e485aa9e3f04abb6b",
+    "out/index.txt": "fd30195ef046fefd763d7bf707974f4d16521fe94a3b672b785d13778a579b2f",
     "out/robots.txt": "16ceb5ee3e0dc13aa9adf31a3ebbe45a1d965b8c2b9f72eaf84e5911e140ed95"
   }
 }

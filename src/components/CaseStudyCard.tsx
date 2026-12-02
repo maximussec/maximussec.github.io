@@ -2,6 +2,8 @@ import React from "react";
 import { Bot, Cpu, LineChart, ShieldCheck } from "lucide-react";
 import type { ProjectCard } from "../data/portfolio.schema";
 import { SectionHeader } from "./SectionHeader";
+import { ScrollReveal } from "./ScrollReveal";
+import { SpotlightCard } from "./SpotlightCard";
 
 const getProjectIcon = (category: string) => {
   if (category === "IA Generativa") {
@@ -37,10 +39,10 @@ export const ProjectCardItem = ({ project }: { project: ProjectCard }) => {
   const primaryMetric = project.metrics[0];
 
   return (
-    <article className="group flex flex-col justify-between space-y-5 rounded-[1.6rem] border border-gray-200 bg-white p-7 transition-all duration-500 hover:-translate-y-2 hover:border-black hover:shadow-[0_12px_32px_rgba(0,0,0,0.08)]">
+    <SpotlightCard className="group h-full rounded-[1.6rem] border border-gray-200 bg-white/95 p-7 hover:-translate-y-1 hover:border-black hover:shadow-[0_14px_34px_rgba(0,0,0,0.07)]">
       <div className="space-y-4">
         <div className="flex items-center justify-between gap-3">
-          <div className="rounded-xl bg-zinc-100 p-2.5 text-black transition-colors group-hover:bg-black group-hover:text-white">
+          <div className="rounded-xl bg-zinc-100 p-2.5 text-black transition-colors duration-300 group-hover:bg-black group-hover:text-white">
             {getProjectIcon(project.category)}
           </div>
           {primaryMetric && (
@@ -66,12 +68,12 @@ export const ProjectCardItem = ({ project }: { project: ProjectCard }) => {
         </ul>
       </div>
 
-      <div className="flex flex-wrap gap-1.5 border-t border-gray-100 pt-5">
+      <div className="mt-5 flex flex-wrap gap-1.5 border-t border-gray-100 pt-5">
         {project.stack.map((tech) => (
           <ProjectStackBadge key={tech} name={tech} />
         ))}
       </div>
-    </article>
+    </SpotlightCard>
   );
 };
 
@@ -81,14 +83,22 @@ export const ProjectsSection = ({ projects }: { projects: ProjectCard[] }) => {
       id="projects"
       className="flex min-h-screen flex-col justify-center space-y-10 py-20"
     >
-      <SectionHeader
-        badge="Portfólio em Ação"
-        title="Projetos em Destaque"
-        subtitle="Aplicações de ponta a ponta integrando IA generativa, microsserviços na borda e modelagem estatística."
-      />
+      <ScrollReveal>
+        <SectionHeader
+          badge="Portfólio em Ação"
+          title="Projetos em Destaque"
+          subtitle="Aplicações de ponta a ponta integrando IA generativa, microsserviços na borda e modelagem estatística."
+        />
+      </ScrollReveal>
       <div className="grid grid-cols-1 gap-6 md:grid-cols-2 sm:gap-8">
-        {projects.map((project) => (
-          <ProjectCardItem key={project.id} project={project} />
+        {projects.map((project, index) => (
+          <ScrollReveal
+            key={project.id}
+            delayMs={index * 70}
+            className="h-full"
+          >
+            <ProjectCardItem project={project} />
+          </ScrollReveal>
         ))}
       </div>
     </section>

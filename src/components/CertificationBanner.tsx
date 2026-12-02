@@ -2,6 +2,8 @@ import React from "react";
 import { Award, Briefcase, Calendar, MapPin } from "lucide-react";
 import type { Certification, Experience } from "../data/portfolio.schema";
 import { SectionHeader } from "./SectionHeader";
+import { ScrollReveal } from "./ScrollReveal";
+import { SpotlightCard } from "./SpotlightCard";
 
 const TagBadge = ({ name }: { name: string }) => {
   return (
@@ -13,7 +15,7 @@ const TagBadge = ({ name }: { name: string }) => {
 
 const ExperienceCardItem = ({ experience }: { experience: Experience }) => {
   return (
-    <div className="flex flex-col justify-between space-y-4 rounded-[1.6rem] border border-gray-200 bg-white p-7 transition-all duration-300 hover:-translate-y-1.5 hover:border-black hover:shadow-[0_12px_32px_rgba(0,0,0,0.08)]">
+    <SpotlightCard className="h-full rounded-[1.6rem] border border-gray-200 bg-white/95 p-7 hover:-translate-y-1 hover:border-black hover:shadow-[0_14px_34px_rgba(0,0,0,0.07)]">
       <div className="space-y-3">
         <div className="flex items-center justify-between gap-2">
           <div className="rounded-xl bg-zinc-100 p-2 text-black">
@@ -44,12 +46,12 @@ const ExperienceCardItem = ({ experience }: { experience: Experience }) => {
         </p>
       </div>
 
-      <div className="flex flex-wrap gap-1.5 border-t border-gray-100 pt-4">
+      <div className="mt-4 flex flex-wrap gap-1.5 border-t border-gray-100 pt-4">
         {experience.tags.map((tag) => (
           <TagBadge key={tag} name={tag} />
         ))}
       </div>
-    </div>
+    </SpotlightCard>
   );
 };
 
@@ -59,7 +61,7 @@ const CertificationCardItem = ({
   certification: Certification;
 }) => {
   return (
-    <div className="flex flex-col justify-between space-y-4 rounded-[1.6rem] border border-gray-200 bg-white p-7 transition-all duration-300 hover:-translate-y-1.5 hover:border-black hover:shadow-[0_12px_32px_rgba(0,0,0,0.08)]">
+    <SpotlightCard className="h-full rounded-[1.6rem] border border-gray-200 bg-white/95 p-7 hover:-translate-y-1 hover:border-black hover:shadow-[0_14px_34px_rgba(0,0,0,0.07)]">
       <div className="space-y-3">
         <div className="flex items-center justify-between gap-2">
           <div className="rounded-xl bg-black p-2 text-white">
@@ -84,12 +86,12 @@ const CertificationCardItem = ({
         </p>
       </div>
 
-      <div className="flex flex-wrap gap-1.5 border-t border-gray-100 pt-4">
+      <div className="mt-4 flex flex-wrap gap-1.5 border-t border-gray-100 pt-4">
         {certification.tags.map((tag) => (
           <TagBadge key={tag} name={tag} />
         ))}
       </div>
-    </div>
+    </SpotlightCard>
   );
 };
 
@@ -105,20 +107,31 @@ export const CertificationBanner = ({
       id="experience"
       className="flex min-h-screen flex-col justify-center space-y-10 py-20"
     >
-      <SectionHeader
-        badge="Trajetória & Credenciais"
-        title="Experiência & Certificações"
-        subtitle="Vivência prática em infraestrutura e operações aliada a certificações oficiais em nuvem e inteligência artificial na AWS."
-      />
+      <ScrollReveal>
+        <SectionHeader
+          badge="Trajetória & Credenciais"
+          title="Experiência & Certificações"
+          subtitle="Vivência prática em infraestrutura e operações aliada a certificações oficiais em nuvem e inteligência artificial na AWS."
+        />
+      </ScrollReveal>
       <div className="grid grid-cols-1 gap-6 md:grid-cols-2 sm:gap-8">
-        {experiences.map((exp) => (
-          <ExperienceCardItem
+        {experiences.map((exp, index) => (
+          <ScrollReveal
             key={`${exp.company}-${exp.role}`}
-            experience={exp}
-          />
+            delayMs={index * 70}
+            className="h-full"
+          >
+            <ExperienceCardItem experience={exp} />
+          </ScrollReveal>
         ))}
-        {certifications.map((cert) => (
-          <CertificationCardItem key={cert.code} certification={cert} />
+        {certifications.map((cert, index) => (
+          <ScrollReveal
+            key={cert.code}
+            delayMs={(experiences.length + index) * 70}
+            className="h-full"
+          >
+            <CertificationCardItem certification={cert} />
+          </ScrollReveal>
         ))}
       </div>
     </section>

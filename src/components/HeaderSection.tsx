@@ -1,4 +1,6 @@
-import React from "react";
+"use client";
+
+import React, { useRef } from "react";
 import {
   MapPin,
   Terminal,
@@ -10,6 +12,8 @@ import {
   FolderGit2,
 } from "lucide-react";
 import type { Profile } from "../data/portfolio.schema";
+import { Magnetic } from "./Magnetic";
+import { ScrollReveal } from "./ScrollReveal";
 
 const PillTag = ({ icon, text }: { icon: React.ReactNode; text: string }) => {
   return (
@@ -30,15 +34,17 @@ const SocialIconButton = ({
   icon: React.ReactNode;
 }) => {
   return (
-    <a
-      href={href}
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label={label}
-      className="text-gray-500 transition-all duration-200 hover:-translate-y-1 hover:scale-110 hover:text-black"
-    >
-      {icon}
-    </a>
+    <Magnetic strength={0.35}>
+      <a
+        href={href}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={label}
+        className="flex h-10 w-10 items-center justify-center rounded-full text-gray-500 transition-colors duration-300 hover:bg-zinc-100 hover:text-black"
+      >
+        {icon}
+      </a>
+    </Magnetic>
   );
 };
 
@@ -56,7 +62,7 @@ const FloatingClickableCard = ({
   return (
     <a
       href={href}
-      className="group/card flex cursor-pointer flex-col justify-between gap-1 rounded-[1.25rem] border border-gray-200 bg-white/95 px-4 py-3 shadow-[0_12px_24px_rgba(15,15,15,0.08)] backdrop-blur-xs transition-all duration-300 hover:-translate-y-1.5 hover:border-black hover:shadow-lg"
+      className="group/card flex cursor-pointer flex-col justify-between gap-1 rounded-[1.25rem] border border-gray-200 bg-white/95 px-4 py-3 shadow-[0_12px_24px_rgba(15,15,15,0.08)] backdrop-blur-xs transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:border-black hover:shadow-lg"
     >
       <div className="flex items-center justify-between gap-2 text-black">
         <div className="flex items-center gap-2">
@@ -65,9 +71,9 @@ const FloatingClickableCard = ({
             {value}
           </span>
         </div>
-        <ArrowUpRight className="h-3.5 w-3.5 text-gray-400 transition-transform duration-200 group-hover/card:-translate-y-0.5 group-hover/card:translate-x-0.5 group-hover/card:text-black" />
+        <ArrowUpRight className="h-3.5 w-3.5 text-gray-400 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/card:-translate-y-0.5 group-hover/card:translate-x-0.5 group-hover/card:text-black" />
       </div>
-      <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-gray-400 group-hover/card:text-black">
+      <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-gray-400 transition-colors duration-300 group-hover/card:text-black">
         {label}
       </p>
     </a>
@@ -81,15 +87,39 @@ const HeroPhoto = ({
   avatarUrl: string;
   name: string;
 }) => {
+  const frameRef = useRef<HTMLDivElement | null>(null);
+
+  const handlePointerMove = (event: React.PointerEvent<HTMLDivElement>) => {
+    const el = frameRef.current;
+    if (!el || event.pointerType !== "mouse") return;
+    const rect = el.getBoundingClientRect();
+    const nx = (event.clientX - rect.left) / rect.width - 0.5;
+    const ny = (event.clientY - rect.top) / rect.height - 0.5;
+    const rotY = nx * 7;
+    const rotX = -ny * 7;
+    el.style.transform = `perspective(900px) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg)`;
+  };
+
+  const handlePointerLeave = () => {
+    const el = frameRef.current;
+    if (!el) return;
+    el.style.transform = "perspective(900px) rotateX(0deg) rotateY(0deg)";
+  };
+
   return (
-    <div className="flex justify-center lg:justify-end">
+    <ScrollReveal delayMs={120} className="flex justify-center lg:justify-end">
       <div className="group relative w-76 md:w-92 xl:w-98">
-        {/* Foto central */}
-        <div className="h-84 w-full overflow-hidden rounded-3xl border border-gray-200 bg-gradient-to-br from-gray-100 to-gray-200 shadow-[0_18px_50px_rgba(15,15,15,0.08)] md:h-108 xl:h-116">
+        {/* Foto central com micro-tilt 3D suave */}
+        <div
+          ref={frameRef}
+          onPointerMove={handlePointerMove}
+          onPointerLeave={handlePointerLeave}
+          className="h-84 w-full overflow-hidden rounded-3xl border border-gray-200 bg-gradient-to-br from-gray-100 to-gray-200 shadow-[0_18px_50px_rgba(15,15,15,0.08)] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform md:h-108 xl:h-116"
+        >
           <img
             src={avatarUrl}
             alt={name}
-            className="h-full w-full object-cover transition duration-500 ease-out group-hover:scale-[1.03]"
+            className="h-full w-full object-cover transition duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]"
           />
         </div>
 
@@ -113,7 +143,7 @@ const HeroPhoto = ({
           />
         </div>
       </div>
-    </div>
+    </ScrollReveal>
   );
 };
 
@@ -165,20 +195,24 @@ export const HeaderSection = ({ profile }: { profile: Profile }) => {
           </p>
 
           <div className="flex flex-wrap gap-3 pt-2">
-            <a
-              href="#projects"
-              className="inline-flex items-center gap-2 rounded-xl bg-black px-6 py-3 text-lg font-medium text-white transition-all duration-300 hover:translate-x-1 hover:-translate-y-1 hover:shadow-[0_16px_30px_rgba(15,15,15,0.18)]"
-            >
-              <span>Ver Projetos</span>
-              <ArrowUpRight className="h-5 w-5" />
-            </a>
-            <a
-              href="#contact"
-              className="inline-flex items-center gap-2 rounded-xl border border-gray-200 bg-white px-6 py-3 text-lg font-bold text-black transition-all duration-300 hover:translate-x-1 hover:-translate-y-1 hover:bg-gray-50 hover:shadow-[0_16px_30px_rgba(15,15,15,0.08)]"
-            >
-              <span>Contato</span>
-              <ArrowUpRight className="h-5 w-5" />
-            </a>
+            <Magnetic strength={0.2}>
+              <a
+                href="#projects"
+                className="group/btn inline-flex items-center gap-2 rounded-xl bg-black px-6 py-3 text-lg font-medium text-white transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:shadow-[0_16px_30px_rgba(15,15,15,0.2)]"
+              >
+                <span>Ver Projetos</span>
+                <ArrowUpRight className="h-5 w-5 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/btn:-translate-y-0.5 group-hover/btn:translate-x-0.5" />
+              </a>
+            </Magnetic>
+            <Magnetic strength={0.2}>
+              <a
+                href="#contact"
+                className="group/btn inline-flex items-center gap-2 rounded-xl border border-gray-200 bg-white px-6 py-3 text-lg font-bold text-black transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-black hover:bg-gray-50 hover:shadow-[0_16px_30px_rgba(15,15,15,0.08)]"
+              >
+                <span>Contato</span>
+                <ArrowUpRight className="h-5 w-5 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/btn:-translate-y-0.5 group-hover/btn:translate-x-0.5" />
+              </a>
+            </Magnetic>
           </div>
 
           <div className="flex items-center gap-6 pt-4">

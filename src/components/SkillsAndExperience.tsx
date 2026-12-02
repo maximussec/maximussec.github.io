@@ -1,6 +1,8 @@
 import React from "react";
 import { Sparkles, Code2, Database, Cloud } from "lucide-react";
 import { SectionHeader } from "./SectionHeader";
+import { ScrollReveal } from "./ScrollReveal";
+import { SpotlightCard } from "./SpotlightCard";
 
 interface ExpertiseGroup {
   title: string;
@@ -49,8 +51,8 @@ const EXPERTISE_GROUPS: ExpertiseGroup[] = [
 
 const SkillPill = ({ name }: { name: string }) => {
   return (
-    <div className="inline-flex cursor-default items-center gap-2 rounded-xl border border-gray-200 bg-zinc-50/70 px-3.5 py-2 text-xs font-bold uppercase tracking-wider text-gray-800 transition-all duration-200 hover:-translate-y-0.5 hover:border-black hover:bg-black hover:text-white">
-      <span className="h-1.5 w-1.5 rounded-full bg-black/40" />
+    <div className="inline-flex cursor-default items-center gap-2 rounded-xl border border-gray-200 bg-zinc-50/80 px-3.5 py-2 text-xs font-bold uppercase tracking-wider text-gray-800 transition-colors duration-300 hover:border-black hover:bg-black hover:text-white">
+      <span className="h-1.5 w-1.5 rounded-full bg-current opacity-40" />
       <span>{name}</span>
     </div>
   );
@@ -58,12 +60,10 @@ const SkillPill = ({ name }: { name: string }) => {
 
 const ExpertiseCard = ({ group }: { group: ExpertiseGroup }) => {
   return (
-    <div className="group flex flex-col justify-between space-y-6 rounded-3xl border border-gray-200 bg-white p-7 transition-all duration-300 hover:scale-[1.02] hover:border-black hover:shadow-[0_8px_32px_0_rgba(0,0,0,0.10)]">
+    <SpotlightCard className="h-full rounded-3xl border border-gray-200 bg-white/95 p-7 hover:-translate-y-1 hover:border-black hover:shadow-[0_14px_34px_rgba(0,0,0,0.07)]">
       <div className="space-y-3">
         <div className="flex items-center gap-3">
-          <div className="rounded-xl bg-black p-2 text-white transition-transform group-hover:rotate-6 group-hover:scale-110">
-            {group.icon}
-          </div>
+          <div className="rounded-xl bg-black p-2 text-white">{group.icon}</div>
           <h3 className="text-xl font-bold tracking-tight text-black">
             {group.title}
           </h3>
@@ -73,12 +73,12 @@ const ExpertiseCard = ({ group }: { group: ExpertiseGroup }) => {
         </p>
       </div>
 
-      <div className="flex flex-wrap gap-2 pt-2">
+      <div className="mt-6 flex flex-wrap gap-2 pt-2">
         {group.items.map((item) => (
           <SkillPill key={item} name={item} />
         ))}
       </div>
-    </div>
+    </SpotlightCard>
   );
 };
 
@@ -88,14 +88,22 @@ export const SkillsAndExperience = () => {
       id="expertise"
       className="flex min-h-screen flex-col justify-center space-y-10 py-20"
     >
-      <SectionHeader
-        badge="Habilidades & Ferramentas"
-        title="Competências Técnicas"
-        subtitle="Domínio técnico estruturado em Inteligência Artificial Generativa, Engenharia de Software e Nuvem."
-      />
+      <ScrollReveal>
+        <SectionHeader
+          badge="Habilidades & Ferramentas"
+          title="Competências Técnicas"
+          subtitle="Domínio técnico estruturado em Inteligência Artificial Generativa, Engenharia de Software e Nuvem."
+        />
+      </ScrollReveal>
       <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-        {EXPERTISE_GROUPS.map((group) => (
-          <ExpertiseCard key={group.title} group={group} />
+        {EXPERTISE_GROUPS.map((group, index) => (
+          <ScrollReveal
+            key={group.title}
+            delayMs={index * 70}
+            className="h-full"
+          >
+            <ExpertiseCard group={group} />
+          </ScrollReveal>
         ))}
       </div>
     </section>

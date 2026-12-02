@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import React from "react";
 import { GeometricBackground } from "../components/GeometricBackground";
+import { SmoothScroll } from "../components/SmoothScroll";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -27,8 +28,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="pt-BR" className="scroll-smooth">
+    <html lang="pt-BR">
       <body className="min-h-screen bg-white text-black antialiased selection:bg-black selection:text-white">
+        <SmoothScroll />
         <GeometricBackground />
         <div className="relative z-10 mx-auto max-w-7xl px-6 py-10 sm:px-12 md:px-20 space-y-28">
           {children}

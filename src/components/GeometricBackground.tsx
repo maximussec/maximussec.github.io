@@ -50,28 +50,32 @@ function applyMouseReaction(node: MeshNode, mouse: MouseState): void {
   node.y += (dy / dist) * strength;
 }
 
-function bounceAtEdges(node: MeshNode, width: number, height: number): void {
+function bounceHorizontal(node: MeshNode, width: number): void {
   if (node.x < 0 || node.x > width) {
     node.vx = -node.vx;
     node.x = Math.max(0, Math.min(width, node.x));
   }
-  if (node.y < 0 || node.y > height) {
-    node.vy = -node.vy;
-    node.y = Math.max(0, Math.min(height, node.y));
-  }
+}
+
+function wrapVertical(node: MeshNode, height: number): void {
+  if (node.y < 0) node.y += height;
+  if (node.y > height) node.y -= height;
 }
 
 function stepNodes(
   nodes: MeshNode[],
   width: number,
   height: number,
-  mouse: MouseState
+  mouse: MouseState,
+  scrollDelta: number
 ): void {
+  const parallaxShift = scrollDelta * -0.14;
   for (const node of nodes) {
     node.x += node.vx;
-    node.y += node.vy;
+    node.y += node.vy + parallaxShift;
     applyMouseReaction(node, mouse);
-    bounceAtEdges(node, width, height);
+    bounceHorizontal(node, width);
+    wrapVertical(node, height);
   }
 }
 
@@ -203,8 +207,12 @@ export const GeometricBackground = () => {
     document.addEventListener("pointerleave", handlePointerLeave);
 
     if (!prefersReducedMotion) {
+      let lastScrollY = window.scrollY;
       const tick = () => {
-        stepNodes(nodes, width, height, mouse);
+        const currentScrollY = window.scrollY;
+        const scrollDelta = currentScrollY - lastScrollY;
+        lastScrollY = currentScrollY;
+        stepNodes(nodes, width, height, mouse, scrollDelta);
         renderFrame(ctx, nodes, width, height, mouse);
         rafId = window.requestAnimationFrame(tick);
       };

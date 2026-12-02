@@ -13,6 +13,7 @@
     "test": "vitest run src"
   },
   "dependencies": {
+    "lenis": "^1.3.30",
     "lucide-react": "^0.475.0",
     "next": "^15.1.7",
     "react": "^19.0.0",

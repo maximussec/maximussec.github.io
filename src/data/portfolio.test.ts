@@ -27,11 +27,20 @@ describe("portfolioData and PortfolioSchema", () => {
     );
   });
 
-  it("includes the AWS Certified AI Practitioner certification", () => {
-    const cert = portfolioData.certifications.find((c) => c.code === "AIF-C01");
-    expect(cert).toBeDefined();
-    expect(cert?.name).toBe("AWS Certified AI Practitioner");
-    expect(cert?.tags.length).toBeGreaterThanOrEqual(5);
+  it("includes both AWS Certified AI Practitioner and Cloud Practitioner certifications", () => {
+    const aiCert = portfolioData.certifications.find(
+      (c) => c.code === "AIF-C01"
+    );
+    expect(aiCert).toBeDefined();
+    expect(aiCert?.name).toBe("AWS Certified AI Practitioner");
+    expect(aiCert?.tags.length).toBeGreaterThanOrEqual(5);
+
+    const cloudCert = portfolioData.certifications.find(
+      (c) => c.code === "CLF-C02"
+    );
+    expect(cloudCert).toBeDefined();
+    expect(cloudCert?.name).toBe("AWS Certified Cloud Practitioner");
+    expect(cloudCert?.tags.length).toBeGreaterThanOrEqual(5);
   });
 
   it("contains at least 3 real engineering and GenAI projects", () => {

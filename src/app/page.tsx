@@ -18,7 +18,7 @@ export default function Home() {
         <ProjectsSection projects={portfolioData.projects} />
 
         <CertificationBanner
-          certification={portfolioData.certifications[0]}
+          certifications={portfolioData.certifications}
           experiences={portfolioData.experiences}
         />
 

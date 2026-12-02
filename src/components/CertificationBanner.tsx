@@ -59,7 +59,7 @@ const CertificationCardItem = ({
   certification: Certification;
 }) => {
   return (
-    <div className="flex flex-col justify-between space-y-4 rounded-[1.6rem] border border-gray-200 bg-white p-7 transition-all duration-300 hover:-translate-y-1.5 hover:border-black hover:shadow-[0_12px_32px_rgba(0,0,0,0.08)] md:col-span-2">
+    <div className="flex flex-col justify-between space-y-4 rounded-[1.6rem] border border-gray-200 bg-white p-7 transition-all duration-300 hover:-translate-y-1.5 hover:border-black hover:shadow-[0_12px_32px_rgba(0,0,0,0.08)]">
       <div className="space-y-3">
         <div className="flex items-center justify-between gap-2">
           <div className="rounded-xl bg-black p-2 text-white">
@@ -71,7 +71,7 @@ const CertificationCardItem = ({
         </div>
 
         <div>
-          <h3 className="text-xl font-bold tracking-tight text-black sm:text-2xl">
+          <h3 className="text-xl font-bold tracking-tight text-black">
             {certification.name}
           </h3>
           <p className="mt-0.5 text-xs font-semibold uppercase tracking-wider text-gray-500">
@@ -79,7 +79,7 @@ const CertificationCardItem = ({
           </p>
         </div>
 
-        <p className="max-w-3xl text-sm leading-relaxed text-gray-600">
+        <p className="text-sm leading-relaxed text-gray-600">
           {certification.summary}
         </p>
       </div>
@@ -94,10 +94,10 @@ const CertificationCardItem = ({
 };
 
 export const CertificationBanner = ({
-  certification,
+  certifications,
   experiences,
 }: {
-  certification: Certification;
+  certifications: Certification[];
   experiences: Experience[];
 }) => {
   return (
@@ -107,8 +107,8 @@ export const CertificationBanner = ({
     >
       <SectionHeader
         badge="Trajetória & Credenciais"
-        title="Experiência & Certificação"
-        subtitle="Vivência prática em infraestrutura e operações aliada à validação oficial em inteligência artificial na AWS."
+        title="Experiência & Certificações"
+        subtitle="Vivência prática em infraestrutura e operações aliada a certificações oficiais em nuvem e inteligência artificial na AWS."
       />
       <div className="grid grid-cols-1 gap-6 md:grid-cols-2 sm:gap-8">
         {experiences.map((exp) => (
@@ -117,7 +117,9 @@ export const CertificationBanner = ({
             experience={exp}
           />
         ))}
-        <CertificationCardItem certification={certification} />
+        {certifications.map((cert) => (
+          <CertificationCardItem key={cert.code} certification={cert} />
+        ))}
       </div>
     </section>
   );

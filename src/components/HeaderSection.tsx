@@ -47,31 +47,29 @@ const FloatingClickableCard = ({
   icon,
   value,
   label,
-  className,
 }: {
   href: string;
   icon: React.ReactNode;
   value: string;
   label: string;
-  className: string;
 }) => {
   return (
     <a
       href={href}
-      className={`group/card absolute z-10 flex cursor-pointer items-center gap-3 rounded-[1.25rem] border border-gray-200 bg-white/95 px-4 py-3 shadow-[0_12px_24px_rgba(15,15,15,0.08)] backdrop-blur-xs transition-all duration-300 hover:-translate-y-2 hover:border-black hover:shadow-lg ${className}`}
+      className="group/card flex cursor-pointer flex-col justify-between gap-1 rounded-[1.25rem] border border-gray-200 bg-white/95 px-4 py-3 shadow-[0_12px_24px_rgba(15,15,15,0.08)] backdrop-blur-xs transition-all duration-300 hover:-translate-y-1.5 hover:border-black hover:shadow-lg"
     >
-      <div className="flex items-center gap-2 text-black">
-        {icon}
-        <span className="text-xl font-bold tracking-tight text-black sm:text-2xl">
-          {value}
-        </span>
+      <div className="flex items-center justify-between gap-2 text-black">
+        <div className="flex items-center gap-2">
+          {icon}
+          <span className="text-xl font-bold tracking-tight text-black sm:text-2xl">
+            {value}
+          </span>
+        </div>
+        <ArrowUpRight className="h-3.5 w-3.5 text-gray-400 transition-transform duration-200 group-hover/card:-translate-y-0.5 group-hover/card:translate-x-0.5 group-hover/card:text-black" />
       </div>
-      <div>
-        <p className="flex items-center gap-1 text-[10px] font-bold uppercase tracking-[0.16em] text-gray-400 group-hover/card:text-black">
-          <span>{label}</span>
-          <ArrowUpRight className="h-3 w-3 transition-transform duration-200 group-hover/card:-translate-y-0.5 group-hover/card:translate-x-0.5" />
-        </p>
-      </div>
+      <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-gray-400 group-hover/card:text-black">
+        {label}
+      </p>
     </a>
   );
 };
@@ -85,9 +83,9 @@ const HeroPhoto = ({
 }) => {
   return (
     <div className="flex justify-center lg:justify-end">
-      <div className="group relative h-84 w-76 rounded-3xl md:h-108 md:w-92 xl:h-116 xl:w-98">
+      <div className="group relative w-76 md:w-92 xl:w-98">
         {/* Foto central */}
-        <div className="h-full w-full overflow-hidden rounded-3xl border border-gray-200 bg-gradient-to-br from-gray-100 to-gray-200 shadow-[0_18px_50px_rgba(15,15,15,0.08)]">
+        <div className="h-84 w-full overflow-hidden rounded-3xl border border-gray-200 bg-gradient-to-br from-gray-100 to-gray-200 shadow-[0_18px_50px_rgba(15,15,15,0.08)] md:h-108 xl:h-116">
           <img
             src={avatarUrl}
             alt={name}
@@ -95,23 +93,25 @@ const HeroPhoto = ({
           />
         </div>
 
-        {/* Card 1: AWS AI Practitioner flutuando na esquerda inferior */}
-        <FloatingClickableCard
-          href="#experience"
-          icon={<Award className="h-5 w-5 text-black" />}
-          value="AWS"
-          label="AI PRACTITIONER"
-          className="-bottom-5 -left-6 sm:-left-10"
-        />
-
-        {/* Card 2: 3+ Projetos Reais flutuando na direita superior */}
-        <FloatingClickableCard
-          href="#projects"
-          icon={<FolderGit2 className="h-5 w-5 text-black" />}
-          value="4+"
-          label="PROJETOS REAIS"
-          className="-top-5 -right-4 sm:-right-8"
-        />
+        {/* Cards alinhados lado a lado na base da foto */}
+        <div className="relative z-10 -mt-7 grid grid-cols-2 gap-3 px-2 sm:px-3">
+          <FloatingClickableCard
+            href="#experience"
+            icon={
+              <Award className="h-4 w-4 shrink-0 text-black sm:h-5 sm:w-5" />
+            }
+            value="2×"
+            label="AWS CERTIFIED"
+          />
+          <FloatingClickableCard
+            href="#projects"
+            icon={
+              <FolderGit2 className="h-4 w-4 shrink-0 text-black sm:h-5 sm:w-5" />
+            }
+            value="4+"
+            label="PROJETOS REAIS"
+          />
+        </div>
       </div>
     </div>
   );
@@ -205,7 +205,7 @@ export const HeaderSection = ({ profile }: { profile: Profile }) => {
           </div>
         </div>
 
-        {/* Lado Direito (Foto + Cards Flutuantes em Balanço Diagonal) */}
+        {/* Lado Direito (Foto + Cards Alinhados Lado a Lado) */}
         <HeroPhoto avatarUrl={profile.avatarUrl} name={profile.name} />
       </div>
     </section>
